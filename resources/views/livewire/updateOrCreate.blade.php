@@ -29,7 +29,17 @@
                             @endif
                         </div>
                     </div>
-                    
+
+                    <div class="mb-3 row">
+                        <label for="price" class="col-md-4 col-form-label text-md-end text-start">Product Price</label>
+                        <div class="col-md-6">
+                            <input type="number" class="form-control @error('price') is-invalid @enderror" id="price" wire:model="price" step="0.01">
+                            @if ($errors->has('price'))
+                                <span class="text-danger">{{ $errors->first('price') }}</span>
+                            @endif
+                        </div>
+                    </div>
+
                     <div class="mb-3 row">
                         <button type="submit" class="col-md-3 offset-md-5 btn btn-success">
                              Save
@@ -38,19 +48,19 @@
 
                     @if($isEdit)
                         <div class="mb-3 row">
-                            <button wire:click="cancel" 
+                            <button wire:click="cancel"
                                 class="col-md-3 offset-md-5 btn btn-danger">
                                 Cancel
                             </button>
                         </div>
                     @endif
 
-                    <div class="mb-3 row"> 
+                    <div class="mb-3 row">
                         <span wire:loading class="col-md-3 offset-md-5 text-primary">Processing...</span>
                     </div>
-                    
+
                 </form>
             </div>
         </div>
-    </div>    
+    </div>
 </div>
