@@ -19,6 +19,7 @@
                         <th scope="col">Name</th>
                         <th scope="col">Description</th>
                         <th scope="col">Action</th>
+                        <th scope="col">Price</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -27,13 +28,14 @@
                                 <th scope="row">{{ $loop->iteration }}</th>
                                 <td>{{ $product->name }}</td>
                                 <td>{{ $product->description }}</td>
+                                <td>{{ $product->price }}</td>
                                 <td>
-                                    <button wire:click="edit({{ $product->id }})" 
+                                    <button wire:click="edit({{ $product->id }})"
                                         class="btn btn-primary btn-sm">
                                         <i class="bi bi-pencil-square"></i> Edit
-                                    </button>   
+                                    </button>
 
-                                    <button wire:click="delete({{ $product->id }})" 
+                                    <button wire:click="delete({{ $product->id }})"
                                         wire:confirm="Are you sure you want to delete this product?"
                                         class="btn btn-danger btn-sm">
                                         <i class="bi bi-trash"></i> Delete
@@ -42,7 +44,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4">
+                                <td colspan="5">
                                     <span class="text-danger">
                                         <strong>No Product Found!</strong>
                                     </span>
@@ -53,5 +55,5 @@
                 </table>
             </div>
         </div>
-    </div>    
+    </div>
 </div>
